@@ -47,3 +47,9 @@ coverage/
 .nyc_output/
 playwright-report/
 test-results/
+
+# ---- Local-only docs / specs ----
+*.docx
+
+# ---- Claude Code per-developer settings ----
+.claude/settings.local.json

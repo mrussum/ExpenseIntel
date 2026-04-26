@@ -200,8 +200,8 @@ cd frontend && npx vitest run --coverage
 
 ## Deployment
 
-- **Railway / Fly.io** — `docker-compose.yml` translates directly. Set `ANTHROPIC_API_KEY` and `CORS_ORIGINS` as project secrets.
-- **Vercel + Railway** — frontend on Vercel (`vite build` output), backend container on Railway. Update `VITE_API_URL` at build time.
+- **Fly.io (backend) + Vercel (frontend)** — current demo deployment. Set `ANTHROPIC_API_KEY` and `CORS_ORIGINS` as Fly secrets; set `VITE_API_URL` as a Vercel build-time env var pointing at the Fly app URL.
+- **Railway / Fly.io (full stack)** — `docker-compose.yml` translates directly. Set `ANTHROPIC_API_KEY` and `CORS_ORIGINS` as project secrets.
 - **AWS ECS / Cloud Run** — push the two images, run them as separate services, set `CORS_ORIGINS` to the public frontend URL.
 
 ## Status — Phase 1 definition of done

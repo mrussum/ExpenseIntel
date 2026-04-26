@@ -1,0 +1,29 @@
+# Fly.io config for the ExpenseIntel FastAPI backend.
+# Deploy with: cd backend && fly deploy
+# First-time setup: cd backend && fly launch --copy-config --no-deploy
+
+app = "expenseintel-api"
+primary_region = "lhr"  # London Heathrow — UK demo audience
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "15s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
